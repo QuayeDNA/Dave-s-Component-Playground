@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import './irregularGeometria.css';
+import './irregular/irregularGeometria.css';
 import {
   AUDIO_ZONES,
   BEAT_COLORS,
@@ -15,7 +15,9 @@ import {
   ZONES,
   characters,
   environments,
-} from './irregularData';
+  OVERVIEW_STATS,
+  ACTS
+} from './irregular/irregularData';
 
 const SHAPES: Record<string, ReactNode> = {
   circle: <circle cx="50" cy="50" r="35" />,
@@ -47,37 +49,6 @@ function ShapeSVG({
     </svg>
   );
 }
-
-const OVERVIEW_STATS = [
-  ['05', 'KNOWN TERRITORIES', 'One central stronghold'],
-  ['05', 'KEY FIGURES', 'One antagonist · four allies'],
-  ['03', 'NARRATIVE ACTS', 'Survival → Recognition → Choice'],
-  ['02', 'POSSIBLE ENDINGS', 'Neither without consequence'],
-];
-
-const ACTS = [
-  {
-    num: '01',
-    name: 'Survival',
-    subtitle: 'THE WORLD BREAKS OPEN',
-    desc: 'The invasion destroys Hexa’s ordinary life. Family is taken, and survival leads them into Circle territory, where the first alliance and first transformation are earned.',
-    events: ['The Irregular Invasion', 'Escape', 'Circle Plains', 'Circle Form Unlocked'],
-  },
-  {
-    num: '02',
-    name: 'Recognition',
-    subtitle: 'THE HISTORY BENEATH THE WAR',
-    desc: 'Hexa crosses Triangle and Square territories, earns uneasy alliances, and uncovers the history of the Irregulars. Returning to the Hexagon Archive reveals the truth behind the conflict.',
-    events: ['Triangle Peaks', 'Truth Surfaces', 'Triangle + Square Forms', 'Hexagon Archive', 'First Rescue'],
-  },
-  {
-    num: '03',
-    name: 'Choice',
-    subtitle: 'WHAT SHOULD REPLACE THE OLD ORDER?',
-    desc: 'At the Void Core, geometric law collapses. Hexa reunites with family and confronts the Irregular Leader. The final decision defines whether Geometria restores its old order or makes room for something new.',
-    events: ['Void Core — Entry', 'Full Reunion', 'The Final Choice'],
-  },
-];
 
 export default function IrregularPage() {
   const [active, setActive] = useState('overview');

@@ -5,7 +5,7 @@ import { Loader2 } from 'lucide-react';
 import ErrorBoundary from './ErrorBoundary';
 import { Layout } from '../components/layout/Layout';
 import { GameLayout } from '../components/layout/GameLayout';
-import IrregularLoader from '../components/games/IrregularLoader';
+import IrregularLoader from '../components/games/irregular/IrregularLoader';
 
 const ChatGPTModelSelector = lazy(() => import('@/components/GPTModelRedesign/GptModel'));
 

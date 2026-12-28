@@ -21,8 +21,8 @@ const IrregularLoader = () => (
       </svg>
     </div>
     <div className="irregular-loader-label">
-      <span className="irregular-loader-eyebrow">GEOMETRIA // HEXAGON ARCHIVE</span>
-      <span className="irregular-loader-status">Restoring archive record…</span>
+      <span className="irregular-loader-eyebrow">LOADING</span>
+      <span className="irregular-loader-status">Entering Geometria…</span>
     </div>
   </div>
 );
