@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap');
-
 .irregular-loader {
   position: fixed;
   inset: 0;
@@ -17,7 +15,7 @@
     linear-gradient(90deg, rgba(126, 184, 232, 0.025) 1px, transparent 1px);
   background-size: auto, auto, 42px 42px, 42px 42px;
   color: #f5f0e8;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Space Mono', ui-monospace, monospace;
 }
 
 .irregular-loader-coin {
@@ -44,14 +42,14 @@
 }
 
 .irregular-loader-eyebrow {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 9px;
   letter-spacing: 0.26em;
   color: #7eb8e8;
 }
 
 .irregular-loader-status {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;

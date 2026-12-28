@@ -23,7 +23,7 @@ const Interactive3D = lazy(() => import('@/components/3DInteractive/Basics'));
 const Interactive3DTorus = lazy(() => import('@/components/3DInteractive/Torus'));
 const StickyNotes = lazy(() => import('@/components/stickyNotes/stickyNotes'));
 const GamesIndex = lazy(() => import('@/components/games/GamesIndex'));
-const IrregularPage = lazy(() => import('@/components/games/IrregularPage'));
+const IrregularPage = lazy(() => import('@/components/games/irregular/IrregularPage'));
 const AbodePage = lazy(() => import('@/components/games/AbodePage'));
 const AbodeTrackerPage = lazy(() => import('@/components/games/abode/AbodeTrackerPage'));
 const GoldAndIronPage = lazy(() => import('@/components/games/GoldAndIronPage'));
@@ -101,11 +101,17 @@ const ScrollManager: React.FC = () => {
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
   const scrollPositions = useRef<Map<string, number>>(new Map());
+  const previousPathname = useRef<string | null>(null);
 
   // Register on every render so the map key below is always the location.key.
   const locationKey = useLocation().key;
 
   useEffect(() => {
+    // Search-param updates on the same page (filters, selected tabs) must
+    // never reset the reader's scroll position.
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+
     if (navigationType === 'POP') {
       const saved = scrollPositions.current.get(locationKey);
       window.scrollTo(0, saved ?? 0);

@@ -3,6 +3,7 @@ export type Zone = {
   name: string;
   shape: string;
   ruler: string;
+  motto: string;
   status: string;
   color: string;
   x: number;
@@ -18,6 +19,7 @@ export type Character = {
   id: string;
   name: string;
   role: string;
+  motto: string;
   type: string;
   description: string;
   traits: string[];
@@ -39,18 +41,20 @@ export const environments: Record<string, string> = {
 
 export const SOURCE_BOARD = '/assets/irregular/source-board.png';
 
-export const NAV_SECTIONS = [
-  { id: 'overview', label: 'OVERVIEW', num: '01' },
-  { id: 'narrative', label: 'NARRATIVE', num: '02' },
-  { id: 'world-map', label: 'WORLD MAP', num: '03' },
-  { id: 'characters', label: 'CHARACTERS', num: '04' },
-  { id: 'timeline', label: 'TIMELINE', num: '05' },
-  { id: 'mechanics', label: 'MECHANICS', num: '06' },
-  { id: 'acts', label: 'ACT STRUCT', num: '07' },
-  { id: 'art', label: 'ART DIR', num: '08' },
-  { id: 'audio', label: 'AUDIO', num: '09' },
-  { id: 'lore', label: 'LORE', num: '10' },
-];
+export const CHAPTERS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'premise', label: 'Premise' },
+  { id: 'atlas', label: 'Atlas' },
+  { id: 'cast', label: 'Cast' },
+  { id: 'story', label: 'Story' },
+  { id: 'mechanics', label: 'Mechanics' },
+  { id: 'art-sound', label: 'Art & Sound' },
+  { id: 'lore', label: 'Lore' },
+] as const;
+
+export type ChapterId = (typeof CHAPTERS)[number]['id'];
+
+export const CHAPTER_IDS: ChapterId[] = CHAPTERS.map((chapter) => chapter.id);
 
 export const ZONES: Zone[] = [
   {
@@ -58,6 +62,7 @@ export const ZONES: Zone[] = [
     name: 'Circle Plains',
     shape: 'circle',
     ruler: 'The Circle Diplomat',
+    motto: 'Peace in motion.',
     status: 'Partially Corrupted',
     color: '#a8d8f0',
     x: 18,
@@ -74,6 +79,7 @@ export const ZONES: Zone[] = [
     name: 'Triangle Peaks',
     shape: 'triangle',
     ruler: 'The Triangle General',
+    motto: 'Higher. Sharper. Stronger.',
     status: 'Under Siege',
     color: '#f0b8a8',
     x: 62,
@@ -90,6 +96,7 @@ export const ZONES: Zone[] = [
     name: 'Square Citadel',
     shape: 'square',
     ruler: 'The Square Architect',
+    motto: 'Precision endures.',
     status: 'Locked Down',
     color: '#b8c8a8',
     x: 62,
@@ -106,6 +113,7 @@ export const ZONES: Zone[] = [
     name: 'Hexagon Archive',
     shape: 'hexagon',
     ruler: 'The Hexagon Archivist',
+    motto: 'Remember.',
     status: 'Information Blackout',
     color: '#c8b8f0',
     x: 20,
@@ -122,6 +130,7 @@ export const ZONES: Zone[] = [
     name: 'The Void Core',
     shape: 'irregular',
     ruler: 'The Irregular Leader',
+    motto: 'There are no rules.',
     status: 'Fully Corrupted',
     color: '#f0a8c8',
     x: 43,
@@ -140,6 +149,7 @@ export const characters: Character[] = [
     id: 'hexa',
     name: 'HEXA',
     role: 'Protagonist',
+    motto: 'Form is a choice.',
     type: 'Hero',
     description:
       'A mid-tier Hexagon — not a warrior, not royalty. Hexa was a cartographer, mapping the edges of Geometria. Their power is empathy through transformation: studying and absorbing the geometry of other shapes to solve problems no single shape could handle.',
@@ -155,6 +165,7 @@ export const characters: Character[] = [
     id: 'unnamed',
     name: 'THE UNNAMED',
     role: 'Primary Antagonist',
+    motto: 'Order is a lie.',
     type: 'Antagonist',
     description:
       'Not a villain born from malice — a shape that was outcast and mutated over decades of rejection. They want the dissolution of geometric law entirely. Wrong in their methods, not wrong in their grievance.',
@@ -170,6 +181,7 @@ export const characters: Character[] = [
     id: 'orbis',
     name: 'ORBIS',
     role: 'Circle Diplomat · Zone Ruler',
+    motto: 'We can endure.',
     type: 'Ally (earned)',
     description:
       "Smooth, adaptable, and politically cautious. Orbis is reluctant to commit the Circle civilization to any cause — they've survived by negotiation, not by picking sides.",
@@ -185,6 +197,7 @@ export const characters: Character[] = [
     id: 'apex',
     name: 'APEX',
     role: 'Triangle General · Zone Ruler',
+    motto: 'Strength is clarity.',
     type: 'Ally (earned)',
     description:
       "Sharp, directional, and deeply suspicious of Hexa's shapeshifting. Apex sees it as deception — a shapeshifter has no loyalties. Once trust is earned through combat, Apex becomes the most valuable military ally.",
@@ -200,6 +213,7 @@ export const characters: Character[] = [
     id: 'quad',
     name: 'QUAD',
     role: 'Square Architect · Zone Ruler',
+    motto: 'Structure is hope.',
     type: 'Ally (earned)',
     description:
       "Methodical, patient, and entirely uninterested in anything that can't be measured. Once inside the sealed Citadel, Quad becomes scientifically fascinated by Hexa — a shape that shouldn't work, but does.",
@@ -288,7 +302,16 @@ export const SOUND_DESIGN = [
   { label: 'Irregular Enemies', desc: 'No enemy has a consistent audio pattern. Their sound design is procedurally distorted — the same base sounds, rearranged unpredictably each encounter.' },
 ];
 
-export const LORE_ENTRIES = [
+export type LoreEntry = {
+  id: string;
+  category: string;
+  title: string;
+  locked: boolean;
+  unlockNote?: string;
+  content: string;
+};
+
+export const LORE_ENTRIES: LoreEntry[] = [
   {
     id: 'geo-history',
     category: 'World Lore',
@@ -326,16 +349,18 @@ export const LORE_ENTRIES = [
     category: 'World Lore',
     title: 'What Is the Void Core?',
     locked: true,
+    unlockNote: 'Unlocks in Act III.',
     content:
-      "Unlocked in Act III. The Void Core is not simply an Irregular stronghold. It is the physical manifestation of what happens when a shape internalizes complete shapelessness — when the Irregular Leader's loss of defined form began to affect the surrounding geometry. The Core is, in a deeply literal sense, the Irregular Leader's grief made real.",
+      'The Void Core is not simply an Irregular stronghold. It is the physical manifestation of what happens when a shape internalizes complete shapelessness — when the Irregular Leader\'s loss of defined form began to affect the surrounding geometry. The Core is, in a deeply literal sense, the Irregular Leader\'s grief made real.',
   },
   {
     id: 'hexa-family',
     category: 'Character Lore',
     title: "Hexa's Family — Who They Are",
     locked: true,
+    unlockNote: 'Unlocks when the first family member is found.',
     content:
-      "Unlocked when the first family member is found. Details on each family member's personality, what they experienced during captivity, and how their relationship with Hexa changes as a result. The partner, Prism, is a rare Hexagon-Circle hybrid — a being who exists between shapes. This is why the Irregulars specifically targeted them.",
+      "Details on each family member's personality, what they experienced during captivity, and how their relationship with Hexa changes as a result. The partner, Prism, is a rare Hexagon-Circle hybrid — a being who exists between shapes. This is why the Irregulars specifically targeted them.",
   },
 ];
 
@@ -380,32 +405,161 @@ export const CONCEPT_GALLERY: ConceptPiece[] = [
 ];
 
 export const OVERVIEW_STATS = [
-  ['05', 'KNOWN TERRITORIES', 'One central stronghold'],
-  ['05', 'KEY FIGURES', 'One antagonist · four allies'],
-  ['03', 'NARRATIVE ACTS', 'Survival → Recognition → Choice'],
-  ['02', 'POSSIBLE ENDINGS', 'Neither without consequence'],
+  ['05', 'Known territories', 'One central stronghold'],
+  ['05', 'Key figures', 'One antagonist, four allies'],
+  ['03', 'Narrative acts', 'Survival, Recognition, Choice'],
+  ['02', 'Possible endings', 'Neither without consequence'],
 ];
 
 export const ACTS = [
   {
     num: '01',
     name: 'Survival',
-    subtitle: 'THE WORLD BREAKS OPEN',
+    subtitle: 'The world breaks open',
     desc: 'The invasion destroys Hexa’s ordinary life. Family is taken, and survival leads them into Circle territory, where the first alliance and first transformation are earned.',
     events: ['The Irregular Invasion', 'Escape', 'Circle Plains', 'Circle Form Unlocked'],
   },
   {
     num: '02',
     name: 'Recognition',
-    subtitle: 'THE HISTORY BENEATH THE WAR',
+    subtitle: 'The history beneath the war',
     desc: 'Hexa crosses Triangle and Square territories, earns uneasy alliances, and uncovers the history of the Irregulars. Returning to the Hexagon Archive reveals the truth behind the conflict.',
     events: ['Triangle Peaks', 'Truth Surfaces', 'Triangle + Square Forms', 'Hexagon Archive', 'First Rescue'],
   },
   {
     num: '03',
     name: 'Choice',
-    subtitle: 'WHAT SHOULD REPLACE THE OLD ORDER?',
+    subtitle: 'What should replace the old order?',
     desc: 'At the Void Core, geometric law collapses. Hexa reunites with family and confronts the Irregular Leader. The final decision defines whether Geometria restores its old order or makes room for something new.',
     events: ['Void Core — Entry', 'Full Reunion', 'The Final Choice'],
+  },
+];
+
+export const STORY_META = {
+  name: 'Irregular',
+  tagline: 'A world of perfect shapes. An invasion of chaos. One family torn apart.',
+  hook: 'In a world built from clean geometry, the Irregulars arrived without warning — warping matter, corrupting order, and tearing families apart. Now one shape will transform into anything to get theirs back.',
+  genre: 'Metroidvania · Puzzle · Exploration',
+  facts: [
+    {
+      label: 'Genre',
+      value: 'Metroidvania / Action Platformer with puzzle-gating and environmental storytelling',
+    },
+    {
+      label: 'Core tone',
+      value: 'Melancholic but determined. Visually playful geometry hiding a surprisingly emotional story.',
+    },
+    {
+      label: 'Primary inspiration',
+      value: 'Metroid Prime (morph mechanics, atmospheric isolation), Hollow Knight (world-building through environment)',
+    },
+    {
+      label: 'Visual style',
+      value: 'Clean geometric shapes with glowing edges. Corrupted Irregular zones use jagged, fractured aesthetics — organic vs. pure.',
+    },
+  ],
+};
+
+export const PREMISE_BLOCKS = [
+  {
+    heading: 'Geometria',
+    body: 'Geometria is a structured civilization of Shapes — Circles, Triangles, Squares, Hexagons — each with defined social roles tied to their geometry. Circles are diplomats, Triangles are warriors, Squares are builders, Hexagons are scholars. A beautiful, almost abstract utopia built on mathematical harmony.',
+  },
+  {
+    heading: 'The Irregulars',
+    body: "The Irregulars are not evil by nature — they are unstable, undefined shapes that don't conform to geometric law. Outcast for centuries, a faction has weaponized their chaos, invading Geometria to \"liberate\" it from order. They are terrifying because they are unpredictable — their bodies shift, their attacks have no pattern.",
+  },
+  {
+    heading: 'Hexa',
+    body: "During the invasion, the protagonist's family is taken in a raid. Not a soldier, not royalty — a cartographer with one unusual gift: the ability to become something else.",
+  },
+];
+
+export const CENTRAL_QUESTION =
+  'If a world is built by defining what belongs, what happens to everything it cannot define?';
+
+export const CENTRAL_QUESTION_BODY =
+  "Geometria's shape-based societies were built on the promise of order. When the Irregulars invade, Hexa's personal search for their taken family exposes the violence hidden beneath that promise. The enemy is not simply an outside force: it is the consequence of a civilization that made belonging conditional.";
+
+export const THEMATIC_CORE =
+  "Identity is not fixed. The hero's power is literally the ability to become something else — and the question the game asks is: after shapeshifting through an entire world, do you know who you are anymore?";
+
+export const STORY_PILLARS = [
+  {
+    title: 'Identity through change',
+    desc: "Hexa's ability to transform is both a practical gift and a challenge to the fixed categories Geometria depends on.",
+  },
+  {
+    title: 'Empathy without absolution',
+    desc: "Understanding the Irregulars' grievance does not erase the harm they cause. The story holds both truths.",
+  },
+  {
+    title: 'Rescue is not restoration',
+    desc: 'Reunions carry consequences. Those who return have changed, and relationships must be rebuilt.',
+  },
+];
+
+export const EMOTIONAL_ARC = [
+  {
+    act: 'Act I',
+    stage: 'Loss',
+    name: 'Survival',
+    desc: 'Disorientation, grief, first fragile alliances.',
+    color: '#f0b8a8',
+  },
+  {
+    act: 'Act II',
+    stage: 'Recognition',
+    name: 'Understanding',
+    desc: "History complicates the mission. Hexa's own identity becomes uncertain.",
+    color: '#c8b8f0',
+  },
+  {
+    act: 'Act III',
+    stage: 'Choice',
+    name: 'Responsibility',
+    desc: 'There is no return to the old world without deciding what should replace it.',
+    color: '#f0a8c8',
+  },
+];
+
+export const CORE_DESIGN_LOGIC =
+  'Form changes should not feel like a collection of unrelated powers. They are different ways of reading and negotiating the same world. A tunnel, a wall, a pressure plate, or a broken platform becomes a different problem depending on the shape Hexa inhabits.';
+
+export const FOLIO_CONTENTS = [
+  {
+    id: 'premise',
+    label: 'Premise',
+    blurb: 'The civilization, the outcasts, and the cartographer caught between them.',
+  },
+  {
+    id: 'atlas',
+    label: 'Atlas',
+    blurb: 'Five territories, their rulers, and the corruption moving through them.',
+  },
+  {
+    id: 'cast',
+    label: 'Cast',
+    blurb: 'Hexa, the Unnamed, and the three rulers whose trust must be earned.',
+  },
+  {
+    id: 'story',
+    label: 'Story',
+    blurb: 'Three acts and twelve beats, from the first raid to the final choice.',
+  },
+  {
+    id: 'mechanics',
+    label: 'Mechanics',
+    blurb: 'Six forms of being, and how each one changes the way the world is read.',
+  },
+  {
+    id: 'art-sound',
+    label: 'Art & Sound',
+    blurb: 'Concept work, palette, visual principles, and the sound of each zone.',
+  },
+  {
+    id: 'lore',
+    label: 'Lore',
+    blurb: 'Recovered records — some still sealed until the story reaches them.',
   },
 ];
