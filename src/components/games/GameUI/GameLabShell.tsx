@@ -1,7 +1,6 @@
 import React, { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { UI_SYSTEM_ACCENTS } from '../uiSystemAccents';
 
 interface GameLabShellProps {
   eyebrow: string;
@@ -22,13 +21,6 @@ export const GameLabShell: React.FC<GameLabShellProps> = ({
     className="gameui-page relative min-h-screen overflow-hidden"
     style={{ background: 'var(--t-ember-900)', color: 'var(--t-bone)' }}
   >
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0"
-      style={{
-        background: `radial-gradient(ellipse at 18% 0%, color-mix(in srgb, ${accent} 14%, transparent) 0%, transparent 55%)`,
-      }}
-    />
     <div className="relative z-10 mx-auto w-full max-w-275 px-5 pb-16 pt-7 sm:px-8 sm:pb-20 sm:pt-10">
       <Link
         to="/games"
@@ -40,22 +32,9 @@ export const GameLabShell: React.FC<GameLabShellProps> = ({
       </Link>
 
       <header
-        className="relative mt-10 overflow-hidden border-b pb-10 sm:mt-12 sm:pb-14"
+        className="relative mt-10 border-b pb-10 sm:mt-12 sm:pb-14"
         style={{ borderColor: 'var(--t-line-strong)' }}
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -top-10 select-none"
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(8rem, 22vw, 16rem)',
-            lineHeight: 0.75,
-            color: accent,
-            opacity: 0.08,
-          }}
-        >
-          04
-        </span>
         <p
           className="text-[10px] uppercase tracking-[0.3em]"
           style={{ fontFamily: 'var(--font-mono)', color: accent }}
@@ -83,11 +62,6 @@ export const GameLabShell: React.FC<GameLabShellProps> = ({
         >
           {subtitle}
         </p>
-        <div className="absolute bottom-0 left-0 right-0 flex h-0.75" aria-hidden="true">
-          {UI_SYSTEM_ACCENTS.map((color) => (
-            <span key={color} className="flex-1" style={{ background: color, opacity: 0.75 }} />
-          ))}
-        </div>
       </header>
 
       <main className="pt-12 sm:pt-16">{children}</main>
